@@ -397,6 +397,8 @@ def download(source: str, playlist: bool = False, cb: ProgressCB = None) -> list
         elif d.get("status") == "finished" and cb:
             cb(100.0, "download concluído")
 
+    if cb:
+        cb(0.0, "conectando ao site")
     query = source_to_query(source)
     with yt_dlp.YoutubeDL(_ydl_opts(playlist, hook)) as ydl:
         info = ydl.extract_info(query, download=True)

@@ -89,6 +89,7 @@ def worker() -> None:
 def process(job: dict) -> None:
     global OK_COUNT
     cfg = job.get("cfg") or {}
+    local = Path(job["fonte"]).is_file()
 
     def cb(pct: float, msg: str) -> None:
         if msg.startswith(("baixando", "download")):
@@ -96,14 +97,17 @@ def process(job: dict) -> None:
             job["pct"] = round(max(0.0, min(100.0, pct)) * 0.6, 1)
         elif msg.startswith(("convertendo", "analisando")):
             job["status"] = "convertendo"
-            job["pct"] = round(60.0 + max(0.0, min(100.0, pct)) * 0.4, 1)
+            if local:
+                job["pct"] = round(max(0.0, min(100.0, pct)), 1)
+            else:
+                job["pct"] = round(60.0 + max(0.0, min(100.0, pct)) * 0.4, 1)
         else:
             job["pct"] = max(job.get("pct") or 0, 1.0)
         job["msg"] = msg
 
     try:
-        job["status"] = "baixando"
-        job["msg"] = "iniciando"
+        job["status"] = "convertendo" if local else "baixando"
+        job["msg"] = "analisando arquivo" if local else "iniciando"
         job["pct"] = 0.0
         results = baixar.process_source(job["fonte"], cfg, cb)
         if not results:
@@ -475,7 +479,7 @@ HTML = r"""<!doctype html>
   </section>
 
   <section class="card">
-    <div class="chead"><span class="num">3</span><h2>Fila</h2><span id="filaInfo" class="count"></span>
+    <div class="chead"><span class="num">3</span><h2>Fila</h2><span id="filaInfo" class="count" style="margin-left:4px"></span>
       <button class="ghost" style="margin-left:auto" onclick="limparFila()">limpar concluídos</button>
     </div>
     <div id="fila" class="fila"><div class="empty">Nada na fila.</div></div>
