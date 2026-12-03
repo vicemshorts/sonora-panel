@@ -1,0 +1,45 @@
+# Runtime data / caches
+wav/
+temp/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local state and logs
+*.log
+*.err
+*.out.log
+historico.json
+
+# Environments
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Media (safety)
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.webm
+*.mp4
+
+# Local tools / caches
+tools/
+
+# Cookies (never commit)
+cookies.txt
+*_cookies.txt
